@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dos estilos estándar</title>
+<style>
+  body { margin: 0; padding: 24px 16px 48px; background: #dcdcdc; font: 15px/1.5 system-ui, sans-serif; color: #222; }
+  .dir { max-width: 760px; margin: 0 auto 40px; }
+  .dir > h2 { font-size: 20px; margin: 0 0 4px; }
+  .dir > p { margin: 0 0 14px; max-width: 66ch; color: #333; }
+  .phones { display: flex; gap: 20px; flex-wrap: wrap; }
+  .phone { width: 320px; height: 620px; overflow: hidden; border-radius: 30px; border: 8px solid #1d1d1d; position: relative; }
+  .cap { font-size: 13px; color: #444; margin: 6px 0 0 8px; }
+  .screen { height: 100%; overflow: hidden; display: flex; flex-direction: column; position: relative; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  p { margin: 0; }
+
+  /* ---------- 1. Estilo iPhone ---------- */
+  .I { --bg: #f2f2f7; --cell: #fff; --sep: #c6c6c8; --label: #000; --sec: #6c6c70; --tint: #007aff; --green: #248a3d;
+       background: var(--bg); color: var(--label); font-family: -apple-system, "SF Pro Text", system-ui, sans-serif; letter-spacing: -0.01em; }
+  .I .nav { display: flex; justify-content: space-between; padding: 14px 16px 0; color: var(--tint); font-size: 16px; }
+  .I .large { font-size: 32px; font-weight: 700; padding: 2px 16px 8px; letter-spacing: -0.02em; }
+  .I .searchbar { margin: 0 16px 14px; background: #e3e3e8; border-radius: 10px; padding: 7px 10px; color: #8e8e93; font-size: 16px; }
+  .I .group { margin: 0 16px; background: var(--cell); border-radius: 10px; overflow: hidden; }
+  .I .cell { display: flex; align-items: center; gap: 10px; padding: 10px 14px; position: relative; }
+  .I .cell + .cell::before { content: ""; position: absolute; top: 0; left: 14px; right: 0; border-top: 0.5px solid var(--sep); }
+  .I .cell .txt { flex: 1; min-width: 0; }
+  .I .cell b { font-weight: 600; font-size: 17px; display: block; }
+  .I .cell small { color: var(--sec); font-size: 14px; display: block; line-height: 1.35; }
+  .I .chev { color: #c4c4c7; font-size: 20px; }
+  .I .header { font-size: 13px; color: var(--sec); text-transform: none; padding: 18px 32px 6px; }
+  .I .tabbar { margin-top: auto; display: flex; justify-content: space-around; padding: 8px 0 18px; background: #f9f9f9; border-top: 0.5px solid var(--sep); font-size: 11px; color: #8e8e93; }
+  .I .tabbar span:first-child { color: var(--tint); }
+  .I .fab { position: absolute; right: 16px; top: 14px; color: var(--tint); font-size: 26px; line-height: 1; }
+  .I .prop { padding: 12px 14px; }
+  .I .prop + .prop { border-top: 0.5px solid var(--sep); }
+  .I .prop .k { font-size: 13px; color: var(--sec); }
+  .I .prop .t { font-weight: 600; font-size: 16px; margin: 2px 0; }
+  .I .prop .r { font-size: 14px; color: var(--sec); }
+  .I .acts { display: flex; gap: 8px; margin-top: 10px; }
+  .I .acts span { background: #e9e9ee; color: var(--tint); border-radius: 8px; padding: 6px 12px; font-size: 15px; font-weight: 600; }
+  .I .acts span:first-child { background: var(--tint); color: #fff; }
+  .I .ok { color: var(--green); font-weight: 600; font-size: 15px; }
+  .I .button { margin: 14px 16px; background: var(--tint); color: #fff; text-align: center; border-radius: 12px; padding: 14px; font-weight: 600; font-size: 17px; }
+
+  /* ---------- 2. Estilo Android (Material) ---------- */
+  .M { --bg: #fdfbff; --surface: #f3f1f8; --on: #1b1b21; --onv: #46464f; --primary: #4355b9; --pc: #dee0ff; --onpc: #00105c; --outline: #767680;
+       background: var(--bg); color: var(--on); font-family: Roboto, "Segoe UI", system-ui, sans-serif; }
+  .M .appbar { display: flex; align-items: center; gap: 12px; padding: 16px 16px 8px; font-size: 22px; }
+  .M .appbar .icon { font-size: 20px; color: var(--onv); }
+  .M .appbar .title { flex: 1; }
+  .M .search { margin: 4px 16px 10px; background: var(--surface); border-radius: 28px; padding: 12px 18px; color: var(--onv); font-size: 15px; }
+  .M .item { display: flex; gap: 14px; align-items: flex-start; padding: 12px 16px; }
+  .M .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--pc); color: var(--onpc); display: grid; place-items: center; font-weight: 500; flex: none; }
+  .M .item b { font-weight: 500; font-size: 16px; display: block; }
+  .M .item small { color: var(--onv); font-size: 14px; display: block; line-height: 1.4; }
+  .M .fab { position: absolute; right: 16px; bottom: 20px; background: var(--pc); color: var(--onpc); border-radius: 16px; padding: 16px 20px; font-weight: 500; box-shadow: 0 3px 6px #0002; }
+  .M .chiprow { display: flex; gap: 8px; padding: 4px 16px 8px; }
+  .M .chiprow span { border: 1px solid var(--outline); border-radius: 8px; padding: 5px 12px; font-size: 14px; color: var(--onv); }
+  .M .chiprow span:first-child { background: var(--pc); border-color: var(--pc); color: var(--onpc); }
+  .M .card { margin: 8px 16px 0; background: var(--surface); border-radius: 12px; padding: 14px 16px; }
+  .M .card .k { font-size: 12px; color: var(--onv); font-weight: 500; letter-spacing: 0.02em; }
+  .M .card .t { font-size: 16px; margin: 4px 0; }
+  .M .card .r { font-size: 14px; color: var(--onv); }
+  .M .acts { display: flex; gap: 8px; margin-top: 12px; }
+  .M .acts span { border: 1px solid var(--outline); border-radius: 20px; padding: 7px 16px; font-size: 14px; font-weight: 500; color: var(--primary); }
+  .M .acts span:first-child { background: var(--primary); border-color: var(--primary); color: #fff; }
+</style>
+</head>
+<body>
+
+<section class="dir">
+  <h2>1. Estilo iPhone</h2>
+  <p>Como Ajustes, Notas o Contactos de iPhone: título grande, fondo gris claro, listas blancas agrupadas con flecha a la derecha, botón «+» arriba y azul del sistema. Letra del propio teléfono. Quien use iPhone sabe usarla sin pensar. En Android se ve correcta, pero algo ajena.</p>
+  <div class="phones">
+    <div>
+      <div class="phone I"><div class="screen">
+        <div class="nav"><span>Ajustes</span><span style="font-size:24px;line-height:1">+</span></div>
+        <div class="large">Alumnos</div>
+        <div class="searchbar">Buscar</div>
+        <ul class="group">
+          <li class="cell"><div class="txt"><b>Colibrí</b><small>Ayer · Le costó mantener el pulso con acompañamiento</small></div><span class="chev">›</span></li>
+          <li class="cell"><div class="txt"><b>Faro</b><small>Hace 3 días · Le costó cambiar de acorde sin parar</small></div><span class="chev">›</span></li>
+          <li class="cell"><div class="txt"><b>Nube</b><small>5 nov · Le costó quedarse quieto en el silencio</small></div><span class="chev">›</span></li>
+        </ul>
+      </div></div>
+      <p class="cap">Lista de alumnos</p>
+    </div>
+    <div>
+      <div class="phone I"><div class="screen">
+        <div class="nav"><span>‹ Alumnos</span><span></span></div>
+        <div class="large">Colibrí</div>
+        <p class="header">GUÍA DE EJEMPLO · HOY</p>
+        <div class="group">
+          <div class="prop"><p class="k">Para mejorar</p><p class="t">Mantener el pulso cuando la profesora acompaña.</p><p class="r">Lo anotaste como difícil el 25 de noviembre.</p><p class="ok" style="margin-top:8px">Aceptada</p></div>
+          <div class="prop"><p class="k">Para aprovechar</p><p class="t">Leer las notas de la canción.</p><p class="r">Le resultó fácil el 25 de noviembre.</p><div class="acts"><span>Aceptar</span><span>Editar</span><span>Descartar</span></div></div>
+        </div>
+        <div class="button" style="margin-top:auto">Registrar una clase</div>
+      </div></div>
+      <p class="cap">Ficha con la guía</p>
+    </div>
+  </div>
+</section>
+
+<section class="dir">
+  <h2>2. Estilo Android</h2>
+  <p>Como Gmail, Contactos o Google Keep: barra de búsqueda redondeada, lista con un círculo con la inicial, botón flotante abajo a la derecha para crear y tarjetas suaves para las propuestas. Quien use Android sabe usarla sin pensar. En iPhone se ve correcta, pero algo ajena.</p>
+  <div class="phones">
+    <div>
+      <div class="phone M"><div class="screen">
+        <div class="appbar"><span class="title">Alumnos</span><span class="icon">⋮</span></div>
+        <div class="search">Buscar alumno</div>
+        <ul>
+          <li class="item"><span class="avatar">C</span><div><b>Colibrí</b><small>Ayer · Le costó mantener el pulso con acompañamiento</small></div></li>
+          <li class="item"><span class="avatar">F</span><div><b>Faro</b><small>Hace 3 días · Le costó cambiar de acorde sin parar</small></div></li>
+          <li class="item"><span class="avatar">N</span><div><b>Nube</b><small>5 nov · Le costó quedarse quieto en el silencio</small></div></li>
+        </ul>
+        <div class="fab">+ Nuevo alumno</div>
+      </div></div>
+      <p class="cap">Lista de alumnos</p>
+    </div>
+    <div>
+      <div class="phone M"><div class="screen">
+        <div class="appbar"><span class="icon">←</span><span class="title">Colibrí</span></div>
+        <div class="chiprow"><span>Guía</span><span>Historial</span></div>
+        <div class="card"><p class="k">Para mejorar</p><p class="t">Mantener el pulso cuando la profesora acompaña.</p><p class="r">Lo anotaste como difícil el 25 de noviembre.</p><div class="acts"><span>Aceptar</span><span>Editar</span><span>Descartar</span></div></div>
+        <div class="card"><p class="k">Para aprovechar</p><p class="t">Leer las notas de la canción.</p><p class="r">Le resultó fácil el 25 de noviembre.</p><div class="acts"><span>Aceptar</span><span>Editar</span><span>Descartar</span></div></div>
+        <div class="fab">+ Registrar clase</div>
+      </div></div>
+      <p class="cap">Ficha con la guía</p>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

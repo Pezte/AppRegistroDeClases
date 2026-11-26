@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuatro opciones de diseño</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Varela+Round&family=Nunito+Sans:wght@400;600;700&family=Calistoga&family=Inter:wght@400;500;600&family=Mulish:wght@400;600;700&family=Old+Standard+TT&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; padding: 24px 16px 48px; background: #d9d9d6; font: 15px/1.5 system-ui, sans-serif; color: #222; }
+  .dir { max-width: 1060px; margin: 0 auto 48px; }
+  .dir > h2 { font-size: 21px; margin: 0 0 2px; }
+  .dir > .meta { font-size: 13px; color: #444; margin: 0 0 6px; }
+  .dir > p { margin: 0 0 14px; max-width: 72ch; color: #333; }
+  .phones { display: flex; gap: 18px; flex-wrap: wrap; }
+  .phone { width: 320px; height: 640px; overflow: hidden; border-radius: 30px; border: 8px solid #1d1d1d; }
+  .cap { font-size: 13px; color: #444; margin: 6px 0 0 8px; }
+  .screen { height: 100%; overflow: hidden; display: flex; flex-direction: column; position: relative; }
+  ul, ol { list-style: none; margin: 0; padding: 0; }
+  p { margin: 0; }
+  svg { width: 18px; height: 18px; flex: none; }
+  .ico { display: inline-flex; align-items: center; gap: 6px; }
+
+  /* ===== 1. Estudio ===== */
+  .o1 { --bg: #f4f7f7; --card: #fff; --ink: #102a2a; --sec: #52606d; --line: #dbe4e4; --pri: #0f766e; --pri-soft: #d7efec; --amber: #b45309; --amber-soft: #fdf0dc; --green: #15803d; --green-soft: #e2f4e7;
+        background: var(--bg); color: var(--ink); font-family: "Atkinson Hyperlegible", system-ui, sans-serif; }
+  .o1 .top { background: var(--card); padding: 16px 16px 12px; border-bottom: 1px solid var(--line); }
+  .o1 .top h1 { font-size: 24px; margin: 0; }
+  .o1 .top .back { color: var(--pri); font-size: 14px; }
+  .o1 .search { margin-top: 10px; background: var(--bg); border-radius: 10px; padding: 9px 12px; color: var(--sec); font-size: 14px; }
+  .o1 .row { display: flex; gap: 12px; padding: 12px 16px; background: var(--card); border-bottom: 1px solid var(--line); align-items: flex-start; }
+  .o1 .av { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-weight: 700; color: #fff; flex: none; }
+  .o1 .row .body { flex: 1; min-width: 0; }
+  .o1 .row b { font-size: 16px; }
+  .o1 .row small { display: block; color: var(--sec); font-size: 13.5px; line-height: 1.35; }
+  .o1 .badge { display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 700; background: var(--pri-soft); color: var(--pri); border-radius: 6px; padding: 2px 8px; }
+  .o1 .tabbar { margin-top: auto; display: flex; background: var(--card); border-top: 1px solid var(--line); padding: 8px 0 16px; }
+  .o1 .tabbar span { flex: 1; display: grid; justify-items: center; gap: 2px; font-size: 11px; color: var(--sec); }
+  .o1 .tabbar span.on { color: var(--pri); font-weight: 700; }
+  .o1 .fab { position: absolute; right: 16px; bottom: 76px; background: var(--pri); color: #fff; border-radius: 14px; padding: 12px 16px; font-weight: 700; box-shadow: 0 4px 10px #0f766e40; }
+  .o1 .seg { display: flex; margin: 12px 16px 4px; background: #e3eaea; border-radius: 10px; padding: 3px; }
+  .o1 .seg span { flex: 1; text-align: center; padding: 6px; border-radius: 8px; font-size: 14px; font-weight: 700; color: var(--sec); }
+  .o1 .seg span.on { background: var(--card); color: var(--ink); box-shadow: 0 1px 2px #0002; }
+  .o1 .note { margin: 8px 16px 0; font-size: 12.5px; color: var(--sec); }
+  .o1 .prop { margin: 10px 16px 0; background: var(--card); border-radius: 12px; padding: 12px; border: 1px solid var(--line); }
+  .o1 .tag { display: inline-flex; gap: 4px; align-items: center; font-size: 12px; font-weight: 700; border-radius: 6px; padding: 2px 8px; }
+  .o1 .tag.a { background: var(--amber-soft); color: var(--amber); }
+  .o1 .tag.g { background: var(--green-soft); color: var(--green); }
+  .o1 .prop .t { font-weight: 700; margin: 6px 0 2px; }
+  .o1 .prop .r { font-size: 13px; color: var(--sec); }
+  .o1 .acts { display: flex; gap: 6px; margin-top: 10px; }
+  .o1 .acts span { flex: 1; justify-content: center; border: 1px solid #8aa0a0; border-radius: 10px; padding: 7px 0; font-size: 13.5px; font-weight: 700; color: var(--pri); }
+  .o1 .acts span.p { background: var(--pri); border-color: var(--pri); color: #fff; }
+  .o1 .done { margin-top: 8px; color: var(--green); font-weight: 700; font-size: 14px; }
+
+  /* ===== 2. Fichas ===== */
+  .o2 { --bg: #f7f5f2; --card: #fff; --ink: #1c1917; --sec: #57534e; --line: #e7e2dc; --pri: #c2410c; --amber: #92400e; --amber-soft: #fef3c7; --green: #166534; --green-soft: #dcfce7;
+        background: var(--bg); color: var(--ink); font-family: "Nunito Sans", system-ui, sans-serif; }
+  .o2 h1, .o2 b, .o2 .big { font-family: "Varela Round", system-ui, sans-serif; font-weight: 400; }
+  .o2 .head { padding: 20px 18px 6px; }
+  .o2 .head h1 { font-size: 30px; margin: 0; }
+  .o2 .head small { color: var(--sec); }
+  .o2 .chips { display: flex; gap: 6px; padding: 8px 18px 4px; }
+  .o2 .chips span { white-space: nowrap; border: 1px solid #a8a29e; border-radius: 99px; padding: 4px 12px; font-size: 13px; font-weight: 600; color: var(--sec); }
+  .o2 .chips span.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .o2 .card { margin: 10px 14px 0; background: var(--card); border-radius: 18px; padding: 14px 16px; box-shadow: 0 1px 0 var(--line), 0 6px 16px #1c19170d; }
+  .o2 .card b { font-size: 20px; display: block; }
+  .o2 .card small { color: var(--sec); font-size: 13.5px; }
+  .o2 .card .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .o2 .pill { font-size: 12.5px; font-weight: 600; border-radius: 8px; padding: 3px 8px; }
+  .o2 .pill.a { background: var(--amber-soft); color: var(--amber); }
+  .o2 .pill.g { background: var(--green-soft); color: var(--green); }
+  .o2 .fab { position: absolute; right: 18px; bottom: 22px; width: 58px; height: 58px; border-radius: 20px; background: var(--pri); color: #fff; display: grid; place-items: center; box-shadow: 0 6px 16px #c2410c55; }
+  .o2 .fab svg { width: 26px; height: 26px; }
+  .o2 .hero { margin: 12px 14px 0; background: var(--ink); color: #fff; border-radius: 22px; padding: 16px 18px; }
+  .o2 .hero .back { color: #fdba74; font-size: 14px; }
+  .o2 .hero .big { font-size: 30px; margin-top: 2px; }
+  .o2 .stats { display: flex; gap: 18px; margin-top: 8px; font-size: 13px; color: #d6d3d1; }
+  .o2 .stats strong { display: block; color: #fff; font-size: 18px; }
+  .o2 .label { padding: 16px 18px 0; font-weight: 700; font-size: 15px; }
+  .o2 .label span { font-weight: 400; color: var(--sec); font-size: 13px; }
+  .o2 .prop .t { font-weight: 700; margin: 6px 0 2px; font-size: 15.5px; }
+  .o2 .prop .r { font-size: 13px; color: var(--sec); }
+  .o2 .acts { display: flex; gap: 8px; margin-top: 10px; }
+  .o2 .acts span { border-radius: 99px; padding: 7px 14px; font-size: 13.5px; font-weight: 700; background: #f0ece7; color: var(--ink); }
+  .o2 .acts span.p { background: var(--pri); color: #fff; }
+
+  /* ===== 3. Noche ===== */
+  .o3 { --bg: #0f0f23; --card: #1b1b30; --card2: #24243d; --ink: #f8fafc; --sec: #94a3b8; --line: #2c2c48; --pri: #a5b4fc; --green: #4ade80; --amber: #fbbf24;
+        background: var(--bg); color: var(--ink); font-family: Inter, system-ui, sans-serif; }
+  .o3 .head { padding: 18px 16px 6px; display: flex; justify-content: space-between; align-items: baseline; }
+  .o3 h1, .o3 .display { font-family: Calistoga, serif; font-weight: 400; }
+  .o3 .head h1 { font-size: 30px; margin: 0; }
+  .o3 .head .plus { color: var(--pri); }
+  .o3 .group { padding: 14px 16px 6px; font-size: 12px; color: var(--sec); font-weight: 600; }
+  .o3 .row { display: flex; align-items: center; gap: 12px; margin: 0 12px 6px; background: var(--card); border-radius: 14px; padding: 11px 12px; }
+  .o3 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--pri); flex: none; }
+  .o3 .dot.off { background: transparent; border: 1.5px solid var(--sec); }
+  .o3 .row .body { flex: 1; min-width: 0; }
+  .o3 .row b { font-weight: 600; }
+  .o3 .row small { display: block; color: var(--sec); font-size: 13px; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .o3 .row .when { font-size: 12px; color: var(--sec); }
+  .o3 .cta { margin: auto 16px 18px; background: var(--pri); color: var(--bg); border-radius: 14px; padding: 14px; text-align: center; font-weight: 600; }
+  .o3 .fhead { padding: 14px 16px 10px; }
+  .o3 .fhead .back { color: var(--pri); font-size: 14px; }
+  .o3 .fhead .display { font-size: 38px; line-height: 1.05; margin-top: 6px; }
+  .o3 .fhead small { color: var(--sec); }
+  .o3 .plan { margin: 6px 12px 0; background: linear-gradient(0deg, var(--card), var(--card2)); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; }
+  .o3 .plan .k { font-size: 12px; color: var(--sec); font-weight: 600; }
+  .o3 .plan li { display: flex; gap: 8px; margin-top: 6px; font-size: 14px; }
+  .o3 .plan li svg { color: var(--green); width: 16px; height: 16px; margin-top: 2px; }
+  .o3 .prop { display: flex; gap: 10px; margin: 8px 12px 0; background: var(--card); border-radius: 14px; padding: 12px; }
+  .o3 .prop .bar { width: 3px; border-radius: 3px; background: var(--amber); flex: none; }
+  .o3 .prop.g .bar { background: var(--green); }
+  .o3 .prop .k { font-size: 12px; color: var(--amber); font-weight: 600; }
+  .o3 .prop.g .k { color: var(--green); }
+  .o3 .prop .t { font-weight: 500; margin: 2px 0; font-size: 14.5px; }
+  .o3 .prop .r { font-size: 12.5px; color: var(--sec); }
+  .o3 .ibtns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .o3 .ibtns span { display: inline-flex; align-items: center; gap: 5px; background: var(--card2); border: 1px solid #3a3a5c; border-radius: 10px; padding: 6px 10px; font-size: 13px; color: var(--ink); }
+  .o3 .ibtns span.p { background: var(--pri); color: var(--bg); border-color: var(--pri); font-weight: 600; }
+  .o3 .ibtns svg { width: 15px; height: 15px; }
+
+  /* ===== 4. Portfolio estándar ===== */
+  .o4 { --bg: #f2f2f7; --cell: #fff; --sep: #c6c6c8; --ink: #0e0e0b; --sec: #6c6c70; --pri: #8a5c12; --pri-soft: #f5ecdf;
+        background: var(--bg); color: var(--ink); font-family: Mulish, system-ui, sans-serif; }
+  .o4 .nav { display: flex; justify-content: space-between; padding: 14px 16px 0; color: var(--pri); font-size: 15px; }
+  .o4 .large { font-family: "Old Standard TT", serif; font-size: 36px; padding: 4px 16px 10px; line-height: 1.1; }
+  .o4 .searchbar { margin: 0 16px 14px; background: #e3e3e8; border-radius: 10px; padding: 7px 10px; color: #8e8e93; }
+  .o4 .group { margin: 0 16px; background: var(--cell); border-radius: 12px; overflow: hidden; }
+  .o4 .cell { display: flex; align-items: center; gap: 12px; padding: 11px 14px; position: relative; }
+  .o4 .cell + .cell::before { content: ""; position: absolute; top: 0; left: 62px; right: 0; border-top: 0.5px solid var(--sep); }
+  .o4 .mono { width: 36px; height: 36px; border-radius: 50%; background: var(--pri-soft); color: var(--pri); display: grid; place-items: center; font-family: "Old Standard TT", serif; font-size: 18px; flex: none; }
+  .o4 .cell .body { flex: 1; min-width: 0; }
+  .o4 .cell b { font-weight: 700; display: block; }
+  .o4 .cell small { color: var(--sec); font-size: 13.5px; display: block; line-height: 1.35; }
+  .o4 .chev { color: #c4c4c7; }
+  .o4 .header { font-size: 13px; color: var(--sec); padding: 18px 32px 6px; }
+  .o4 .prop { padding: 12px 14px; }
+  .o4 .prop + .prop { border-top: 0.5px solid var(--sep); }
+  .o4 .prop .k { font-size: 13px; color: var(--sec); }
+  .o4 .prop .t { font-weight: 700; margin: 2px 0; }
+  .o4 .prop .r { font-size: 13.5px; color: var(--sec); }
+  .o4 .acts { display: flex; gap: 8px; margin-top: 10px; }
+  .o4 .acts span { background: #ececf0; color: var(--pri); border-radius: 8px; padding: 6px 12px; font-weight: 700; font-size: 14px; }
+  .o4 .acts span.p { background: var(--pri); color: #fff; }
+  .o4 .ok { color: #248a3d; font-weight: 700; margin-top: 8px; display: flex; gap: 6px; align-items: center; }
+  .o4 .button { margin: auto 16px 18px; background: var(--pri); color: #fff; text-align: center; border-radius: 12px; padding: 14px; font-weight: 700; }
+</style>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></symbol>
+</svg>
+
+<!-- ============ 1 ============ -->
+<section class="dir">
+  <h2>1. Estudio</h2>
+  <p class="meta">Verde azulado y ámbar · Atkinson Hyperlegible · base: paleta «Productivity Tool» y pareja «Accessibility First» de ui-ux-pro-max</p>
+  <p>Herramienta de trabajo seria y clara. Barra de pestañas abajo, como cualquier app (Alumnos, Copia y ajustes), botón flotante para registrar y, en la ficha, un selector Guía / Historial. Cada alumno lleva un cuadrado de color con su inicial y un aviso cuando tiene propuestas sin revisar. La guía usa ámbar para lo que hay que mejorar y verde para lo que se puede aprovechar, siempre con su texto. Lo memorable: el aviso de propuestas pendientes en la lista.</p>
+  <div class="phones">
+    <div><div class="phone o1"><div class="screen">
+      <div class="top"><h1>Alumnos</h1><div class="search">Buscar alumno</div></div>
+      <ul>
+        <li class="row"><span class="av" style="background:#0f766e">C</span><div class="body"><b>Colibrí</b><small>Ayer. Le costó mantener el pulso cuando la profesora acompaña.</small><span class="badge">3 propuestas por revisar</span></div></li>
+        <li class="row"><span class="av" style="background:#7c3aed">F</span><div class="body"><b>Faro</b><small>Hace 3 días. Le costó cambiar de acorde sin parar el rasgueo.</small></div></li>
+        <li class="row"><span class="av" style="background:#b45309">N</span><div class="body"><b>Nube</b><small>5 nov. Le costó quedarse quieto en el silencio.</small></div></li>
+      </ul>
+      <div class="fab ico"><svg><use href="#i-plus"/></svg>Nuevo alumno</div>
+      <div class="tabbar"><span class="on"><svg><use href="#i-users"/></svg>Alumnos</span><span><svg><use href="#i-save"/></svg>Copia y ajustes</span></div>
+    </div></div><p class="cap">Lista de alumnos</p></div>
+    <div><div class="phone o1"><div class="screen">
+      <div class="top"><span class="back">‹ Alumnos</span><h1>Colibrí</h1></div>
+      <div class="seg"><span class="on">Guía</span><span>Historial</span></div>
+      <p class="note">Guía de ejemplo, sin IA. Repite lo que anotaste.</p>
+      <div class="prop"><span class="tag a"><svg style="width:13px;height:13px"><use href="#i-up"/></svg>Para mejorar</span><p class="t">Mantener el pulso cuando la profesora acompaña.</p><p class="r">Lo anotaste como difícil el 25 de noviembre.</p><p class="done ico"><svg><use href="#i-check"/></svg>Aceptada</p></div>
+      <div class="prop"><span class="tag g"><svg style="width:13px;height:13px"><use href="#i-star"/></svg>Para aprovechar</span><p class="t">Leer las notas de la canción.</p><p class="r">Le resultó fácil el 25 de noviembre.</p><div class="acts"><span class="ico p"><svg><use href="#i-check"/></svg>Aceptar</span><span class="ico"><svg><use href="#i-edit"/></svg>Editar</span><span class="ico"><svg><use href="#i-x"/></svg>Descartar</span></div></div>
+      <div class="fab ico" style="bottom:20px"><svg><use href="#i-plus"/></svg>Registrar clase</div>
+    </div></div><p class="cap">Ficha con la guía</p></div>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="dir">
+  <h2>2. Fichas</h2>
+  <p class="meta">Piedra cálida y naranja · Varela Round + Nunito Sans · base: pareja «Soft Rounded» y paleta «Notes &amp; Writing» de ui-ux-pro-max</p>
+  <p>Más cercana y amable, sin ser infantil. Cada alumno es una ficha con esquinas muy redondeadas, sombra suave y dos etiquetas de color: lo que le costó y lo que le resultó fácil. Filtros arriba (Todos, Con guía, Sin clase reciente) y botón flotante redondo para crear. La ficha abre con una cabecera oscura con datos reales: número de clases y última clase. Lo memorable: las fichas con sus dos etiquetas de color.</p>
+  <div class="phones">
+    <div><div class="phone o2"><div class="screen">
+      <div class="head"><h1>Alumnos</h1><small>Toca una ficha para registrar la clase de hoy</small></div>
+      <div class="chips"><span class="on">Todos</span><span>Con guía</span><span>Sin clase reciente</span></div>
+      <div class="card"><b>Colibrí</b><small>Última clase ayer</small><div class="pills"><span class="pill a">Le costó: el pulso con acompañamiento</span><span class="pill g">Fácil: leer las notas</span></div></div>
+      <div class="card"><b>Faro</b><small>Última clase hace 3 días</small><div class="pills"><span class="pill a">Le costó: cambiar de acorde</span><span class="pill g">Fácil: cantar y rasguear</span></div></div>
+      <div class="card"><b>Nube</b><small>Última clase el 5 nov</small><div class="pills"><span class="pill a">Le costó: el silencio</span></div></div>
+      <div class="fab"><svg><use href="#i-plus"/></svg></div>
+    </div></div><p class="cap">Lista de alumnos (en la app, las etiquetas mostrarían el texto completo recortado)</p></div>
+    <div><div class="phone o2"><div class="screen">
+      <div class="hero"><span class="back">‹ Alumnos</span><div class="big">Colibrí</div><div class="stats"><span><strong>3</strong>clases</span><span><strong>ayer</strong>última clase</span><span><strong>1 de 4</strong>propuestas aceptadas</span></div></div>
+      <p class="label">Guía <span>de ejemplo, sin IA</span></p>
+      <div class="card prop"><span class="pill a">Para mejorar</span><p class="t">Mantener el pulso cuando la profesora acompaña.</p><p class="r">Lo anotaste como difícil el 25 de noviembre.</p><div class="acts"><span class="p">Aceptar</span><span>Editar</span><span>Descartar</span></div></div>
+      <div class="card prop"><span class="pill g">Para aprovechar</span><p class="t">Leer las notas de la canción.</p><p class="r">Le resultó fácil el 25 de noviembre.</p><div class="acts"><span class="p">Aceptar</span><span>Editar</span><span>Descartar</span></div></div>
+      <div class="fab"><svg><use href="#i-plus"/></svg></div>
+    </div></div><p class="cap">Ficha con la guía</p></div>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section class="dir">
+  <h2>3. Noche</h2>
+  <p class="meta">Índigo sobre azul noche · Calistoga + Inter · base: paleta «Music Streaming» y pareja «SaaS Mobile Boutique» de ui-ux-pro-max</p>
+  <p>Oscura por defecto, como las apps de música, cómoda para revisar por la tarde después de clase. La lista se agrupa por tiempo (Esta semana, Antes) y un punto indica quién tiene guía pendiente. En la ficha, arriba, un bloque «Para la próxima clase» con lo ya aceptado; debajo, las propuestas con botones de icono y texto. Lo memorable: ese bloque de próxima clase. Riesgo: el fondo oscuro con un solo color vivo es otro de los rasgos típicos del diseño hecho por IA, y en exterior con sol se lee peor.</p>
+  <div class="phones">
+    <div><div class="phone o3"><div class="screen">
+      <div class="head"><h1>Alumnos</h1><span class="plus ico"><svg><use href="#i-plus"/></svg></span></div>
+      <p class="group">Esta semana</p>
+      <div class="row"><span class="dot"></span><div class="body"><b>Colibrí</b><small>Le costó mantener el pulso con acompañamiento</small></div><span class="when">ayer</span></div>
+      <div class="row"><span class="dot off"></span><div class="body"><b>Faro</b><small>Le costó cambiar de acorde sin parar</small></div><span class="when">mar</span></div>
+      <p class="group">Antes</p>
+      <div class="row"><span class="dot off"></span><div class="body"><b>Nube</b><small>Le costó quedarse quieto en el silencio</small></div><span class="when">5 nov</span></div>
+      <div class="cta">Nuevo alumno</div>
+    </div></div><p class="cap">Lista de alumnos</p></div>
+    <div><div class="phone o3"><div class="screen">
+      <div class="fhead"><span class="back">‹ Alumnos</span><div class="display">Colibrí</div><small>3 clases. Última, ayer.</small></div>
+      <div class="plan"><p class="k">Para la próxima clase</p><ul><li><svg><use href="#i-check"/></svg>Mantener el pulso cuando la profesora acompaña.</li></ul></div>
+      <div class="prop"><span class="bar"></span><div><p class="k">Para mejorar</p><p class="t">Usar el dedo 4 sin que se le doble.</p><p class="r">Lo anotaste como difícil en 2 de las últimas clases.</p><div class="ibtns"><span class="p"><svg><use href="#i-check"/></svg>Aceptar</span><span><svg><use href="#i-edit"/></svg>Editar</span><span><svg><use href="#i-x"/></svg>Descartar</span></div></div></div>
+      <div class="prop g"><span class="bar"></span><div><p class="k">Para aprovechar</p><p class="t">Leer las notas de la canción.</p><p class="r">Le resultó fácil el 25 de noviembre.</p><div class="ibtns"><span class="p"><svg><use href="#i-check"/></svg>Aceptar</span><span><svg><use href="#i-edit"/></svg>Editar</span><span><svg><use href="#i-x"/></svg>Descartar</span></div></div></div>
+      <div class="cta">Registrar una clase</div>
+    </div></div><p class="cap">Ficha con la guía</p></div>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section class="dir">
+  <h2>4. Estándar con tu marca</h2>
+  <p class="meta">Gris de sistema y ocre · Mulish + Old Standard TT solo en el título grande · base: tu web y el estilo de listas de iPhone</p>
+  <p>La estructura más estándar (título grande, listas agrupadas, flecha a la derecha) con dos guiños a tu portfolio: el ocre como único color de acción y la serifa solo en el título grande y en la inicial de cada alumno. Funciona igual en iPhone y Android. Lo memorable: el título en serifa sobre un esqueleto de sistema.</p>
+  <div class="phones">
+    <div><div class="phone o4"><div class="screen">
+      <div class="nav"><span>Copia y ajustes</span><svg><use href="#i-plus"/></svg></div>
+      <div class="large">Alumnos</div>
+      <div class="searchbar">Buscar</div>
+      <ul class="group">
+        <li class="cell"><span class="mono">C</span><div class="body"><b>Colibrí</b><small>Ayer. Le costó mantener el pulso con acompañamiento.</small></div><svg class="chev"><use href="#i-chev"/></svg></li>
+        <li class="cell"><span class="mono">F</span><div class="body"><b>Faro</b><small>Hace 3 días. Le costó cambiar de acorde sin parar.</small></div><svg class="chev"><use href="#i-chev"/></svg></li>
+        <li class="cell"><span class="mono">N</span><div class="body"><b>Nube</b><small>5 nov. Le costó quedarse quieto en el silencio.</small></div><svg class="chev"><use href="#i-chev"/></svg></li>
+      </ul>
+    </div></div><p class="cap">Lista de alumnos</p></div>
+    <div><div class="phone o4"><div class="screen">
+      <div class="nav"><span>‹ Alumnos</span><span></span></div>
+      <div class="large">Colibrí</div>
+      <p class="header">Guía de ejemplo, sin IA</p>
+      <div class="group">
+        <div class="prop"><p class="k">Para mejorar</p><p class="t">Mantener el pulso cuando la profesora acompaña.</p><p class="r">Lo anotaste como difícil el 25 de noviembre.</p><p class="ok"><svg><use href="#i-check"/></svg>Aceptada</p></div>
+        <div class="prop"><p class="k">Para aprovechar</p><p class="t">Leer las notas de la canción.</p><p class="r">Le resultó fácil el 25 de noviembre.</p><div class="acts"><span class="p">Aceptar</span><span>Editar</span><span>Descartar</span></div></div>
+      </div>
+      <div class="button">Registrar una clase</div>
+    </div></div><p class="cap">Ficha con la guía</p></div>
+  </div>
+</section>
+</body>
+</html>

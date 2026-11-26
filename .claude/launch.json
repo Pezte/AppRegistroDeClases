@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "app",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "preview", "--", "--port", "4173", "--strictPort"],
+      "port": 4173
+    },
+    {
+      "name": "bocetos",
+      "runtimeExecutable": "py",
+      "runtimeArgs": ["-m", "http.server", "4180", "--directory", "diseno"],
+      "port": 4180
+    }
+  ]
+}

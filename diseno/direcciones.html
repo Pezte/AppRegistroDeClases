@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tres direcciones visuales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Old+Standard+TT:wght@400;700&family=Mulish:wght@400;600;700&family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; padding: 24px 16px 48px; background: #e9e9e6; font: 15px/1.5 system-ui, sans-serif; color: #222; }
+  .dir { max-width: 760px; margin: 0 auto 40px; }
+  .dir > h2 { font-size: 20px; margin: 0 0 4px; }
+  .dir > p { margin: 0 0 14px; max-width: 64ch; color: #444; }
+  .phones { display: flex; gap: 20px; flex-wrap: wrap; }
+  .phone { width: 320px; height: 600px; overflow: hidden; border-radius: 28px; border: 8px solid #1d1d1d; box-shadow: 0 2px 0 #0002; position: relative; }
+  .cap { font-size: 13px; color: #555; margin: 6px 0 0 8px; }
+  .screen { height: 100%; overflow: hidden; display: flex; flex-direction: column; }
+  ul, ol { list-style: none; margin: 0; padding: 0; }
+  p { margin: 0; }
+
+  /* ---------- A. Pentagrama ---------- */
+  .A { --ink: #16233f; --pencil: #5f6878; --line: #cdd3df; --blue: #2446a3; --bg: #fdfdfc;
+       background: var(--bg); color: var(--ink); font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif; }
+  .A .head { position: relative; padding: 18px 18px 14px; }
+  .A .staff { position: absolute; inset: 14px 0 auto 0; height: 44px;
+              background: repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px 11px); }
+  .A .head h1 { position: relative; font-size: 30px; font-weight: 700; line-height: 1; margin: 6px 0 0; letter-spacing: -0.01em; background: var(--bg); display: inline-block; padding-right: 10px; }
+  .A .head small { position: relative; display: block; margin-top: 14px; color: var(--pencil); font-size: 13px; }
+  .A .row { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 13px 18px; border-top: 1px solid var(--line); }
+  .A .row b { font-size: 18px; }
+  .A .row .when { color: var(--pencil); font-size: 13px; align-self: center; }
+  .A .row .cost { grid-column: 1 / -1; font-size: 14px; color: var(--pencil); }
+  .A .row .cost span { color: var(--ink); }
+  .A .cta { margin: auto 16px 16px; background: var(--blue); color: #fff; border-radius: 10px; padding: 14px; text-align: center; font-weight: 700; }
+  .A .fhead { padding: 18px; border-bottom: 1px solid var(--line); }
+  .A .fhead a { color: var(--blue); font-size: 14px; }
+  .A .fhead h1 { font-size: 28px; margin: 4px 0 0; }
+  .A .sec { padding: 14px 18px 4px; font-size: 13px; color: var(--pencil); }
+  .A .prop { padding: 10px 18px 12px; border-bottom: 1px solid var(--line); }
+  .A .prop .k { font-size: 12px; color: var(--pencil); }
+  .A .prop .t { font-weight: 600; margin: 2px 0; }
+  .A .prop .r { font-size: 13px; color: var(--pencil); }
+  .A .acts { display: flex; gap: 8px; margin-top: 8px; }
+  .A .acts span { border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; font-size: 13px; font-weight: 600; color: var(--blue); }
+  .A .acts span:first-child { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+  /* ---------- B. Familia del portfolio ---------- */
+  .B { --ink: #1a1a1a; --muted: #6a6a6a; --line: #e3e0da; --ochre: #9a6516; --dark: #161616;
+       background: #fff; color: var(--ink); font-family: Mulish, system-ui, sans-serif; }
+  .B .head { background: var(--dark); color: #f2efe8; padding: 22px 18px 18px; }
+  .B .head h1 { font-family: "Old Standard TT", serif; font-weight: 400; font-size: 30px; margin: 0; }
+  .B .head small { color: #b9b3a6; font-size: 13px; }
+  .B .row { padding: 14px 18px; border-bottom: 1px solid var(--line); }
+  .B .row b { font-family: "Old Standard TT", serif; font-weight: 400; font-size: 24px; display: block; line-height: 1.15; }
+  .B .row .when { color: var(--muted); font-size: 13px; }
+  .B .row .cost { font-size: 14px; margin-top: 2px; }
+  .B .cta { margin: auto 16px 16px; background: var(--ochre); color: #fff; border-radius: 6px; padding: 14px; text-align: center; font-weight: 700; }
+  .B .fhead { background: var(--dark); color: #f2efe8; padding: 18px; }
+  .B .fhead a { color: #d9a54d; font-size: 14px; }
+  .B .fhead h1 { font-family: "Old Standard TT", serif; font-weight: 400; font-size: 32px; margin: 4px 0 0; }
+  .B .sec { padding: 16px 18px 4px; font-family: "Old Standard TT", serif; font-size: 20px; }
+  .B .prop { padding: 10px 18px 12px; border-bottom: 1px solid var(--line); }
+  .B .prop .k { font-size: 12px; color: var(--ochre); font-weight: 700; }
+  .B .prop .t { font-weight: 600; margin: 2px 0; }
+  .B .prop .r { font-size: 13px; color: var(--muted); }
+  .B .acts { display: flex; gap: 8px; margin-top: 8px; }
+  .B .acts span { border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; font-size: 13px; font-weight: 700; color: var(--ochre); }
+  .B .acts span:first-child { background: var(--ochre); border-color: var(--ochre); color: #fff; }
+
+  /* ---------- C. Tres colores ---------- */
+  .C { --ink: #1e2430; --muted: #5d6573; --line: #e4e7ec; --bg: #f7f8fa;
+       --seen: #3d5a80; --hard: #a14f0b; --hard-bg: #fdf0e1; --easy: #1d7a46; --easy-bg: #e5f4ea;
+       background: var(--bg); color: var(--ink); font-family: Lexend, system-ui, sans-serif; }
+  .C .head { padding: 20px 18px 10px; }
+  .C .head h1 { font-size: 26px; font-weight: 600; margin: 0; }
+  .C .head small { color: var(--muted); font-size: 13px; }
+  .C .row { margin: 8px 14px 0; background: #fff; border-radius: 12px; padding: 12px 14px; border: 1px solid var(--line); }
+  .C .row b { font-weight: 600; font-size: 17px; }
+  .C .row .when { color: var(--muted); font-size: 13px; float: right; margin-top: 2px; }
+  .C .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .C .chip { font-size: 12.5px; border-radius: 6px; padding: 3px 8px; }
+  .C .chip.h { background: var(--hard-bg); color: var(--hard); }
+  .C .chip.e { background: var(--easy-bg); color: var(--easy); }
+  .C .cta { margin: auto 16px 16px; background: var(--ink); color: #fff; border-radius: 12px; padding: 14px; text-align: center; font-weight: 600; }
+  .C .fhead { padding: 18px 18px 8px; }
+  .C .fhead a { color: var(--seen); font-size: 14px; }
+  .C .fhead h1 { font-size: 26px; font-weight: 600; margin: 4px 0 0; }
+  .C .sec { padding: 8px 18px 2px; font-size: 13px; color: var(--muted); }
+  .C .prop { margin: 8px 14px 0; background: #fff; border-radius: 12px; padding: 10px 12px 12px; border: 1px solid var(--line); border-left: 5px solid var(--hard); }
+  .C .prop.e { border-left-color: var(--easy); }
+  .C .prop.s { border-left-color: var(--seen); }
+  .C .prop .k { font-size: 12px; font-weight: 600; color: var(--hard); }
+  .C .prop.e .k { color: var(--easy); }
+  .C .prop.s .k { color: var(--seen); }
+  .C .prop .t { font-weight: 500; margin: 2px 0; }
+  .C .prop .r { font-size: 13px; color: var(--muted); }
+  .C .acts { display: flex; gap: 8px; margin-top: 8px; }
+  .C .acts span { border: 1px solid var(--line); border-radius: 8px; padding: 5px 11px; font-size: 13px; font-weight: 500; }
+  .C .acts span:first-child { background: var(--ink); color: #fff; border-color: var(--ink); }
+</style>
+</head>
+<body>
+
+<section class="dir">
+  <h2>A. Pentagrama</h2>
+  <p>Tinta azul sobre blanco, como un cuaderno de música. Las cinco líneas del pentagrama aparecen una sola vez, en la cabecera; el resto son líneas finas. Letra Atkinson Hyperlegible, hecha para leerse rápido. Lo memorable es la cabecera; todo lo demás es sobrio.</p>
+  <div class="phones">
+    <div>
+      <div class="phone A"><div class="screen">
+        <div class="head"><div class="staff"></div><h1>Alumnos</h1><small>Toca un alumno para registrar la clase de hoy</small></div>
+        <ul>
+          <li class="row"><b>Colibrí</b><span class="when">ayer</span><p class="cost">Le costó: <span>mantener el pulso cuando la profesora acompaña</span></p></li>
+          <li class="row"><b>Faro</b><span class="when">hace 3 días</span><p class="cost">Le costó: <span>cambiar de acorde sin parar el rasgueo</span></p></li>
+          <li class="row"><b>Nube</b><span class="when">5 nov</span><p class="cost">Le costó: <span>quedarse quieto en el silencio</span></p></li>
+        </ul>
+        <div class="cta">Nuevo alumno</div>
+      </div></div>
+      <p class="cap">Lista de alumnos</p>
+    </div>
+    <div>
+      <div class="phone A"><div class="screen">
+        <div class="fhead"><a>‹ Alumnos</a><h1>Colibrí</h1></div>
+        <p class="sec">Guía de ejemplo, hoy</p>
+        <div class="prop"><p class="k">Para mejorar</p><p class="t">Mantener el pulso cuando la profesora acompaña.</p><p class="r">Lo anotaste como difícil el 25 de noviembre.</p><div class="acts"><span>Aceptar</span><span>Editar</span><span>Descartar</span></div></div>
+        <div class="prop"><p class="k">Para aprovechar</p><p class="t">Leer las notas de la canción.</p><p class="r">Le resultó fácil el 25 de noviembre.</p><div class="acts"><span>Aceptar</span><span>Editar</span><span>Descartar</span></div></div>
+      </div></div>
+      <p class="cap">Ficha con la guía</p>
+    </div>
+  </div>
+</section>
+
+<section class="dir">
+  <h2>B. Familia del portfolio</h2>
+  <p>La identidad de santiagomarulanda.com: cabecera casi negra, serifa Old Standard TT para los nombres y títulos, Mulish para el texto y ocre en las acciones. Lo memorable son los seudónimos en grande, como un reparto. Encaja con el portfolio, pero la app sería de tu marca, no de las profesoras.</p>
+  <div class="phones">
+    <div>
+      <div class="phone B"><div class="screen">
+        <div class="head"><h1>Alumnos</h1><small>Toca un alumno para registrar la clase de hoy</small></div>
+        <ul>
+          <li class="row"><b>Colibrí</b><span class="when">Última clase ayer</span><p class="cost">Le costó: mantener el pulso cuando la profesora acompaña</p></li>
+          <li class="row"><b>Faro</b><span class="when">Última clase hace 3 días</span><p class="cost">Le costó: cambiar de acorde sin parar el rasgueo</p></li>
+          <li class="row"><b>Nube</b><span class="when">Última clase 5 nov</span><p class="cost">Le costó: quedarse quieto en el silencio</p></li>
+        </ul>
+        <div class="cta">Nuevo alumno</div>
+      </div></div>
+      <p class="cap">Lista de alumnos</p>
+    </div>
+    <div>
+      <div class="phone B"><div class="screen">
+        <div class="fhead"><a>‹ Alumnos</a><h1>Colibrí</h1></div>
+        <p class="sec">Guía</p>
+        <div class="prop"><p class="k">Para mejorar</p><p class="t">Mantener el pulso cuando la profesora acompaña.</p><p class="r">Lo anotaste como difícil el 25 de noviembre.</p><div class="acts"><span>Aceptar</span><span>Editar</span><span>Descartar</span></div></div>
+        <div class="prop"><p class="k">Para aprovechar</p><p class="t">Leer las notas de la canción.</p><p class="r">Le resultó fácil el 25 de noviembre.</p><div class="acts"><span>Aceptar</span><span>Editar</span><span>Descartar</span></div></div>
+      </div></div>
+      <p class="cap">Ficha con la guía</p>
+    </div>
+  </div>
+</section>
+
+<section class="dir">
+  <h2>C. Tres colores</h2>
+  <p>El color dice qué es cada cosa: ámbar para lo que le cuesta, verde para lo que le resulta fácil, azul para lo que vio. Se repite igual en la lista, el registro y la guía, siempre con su etiqueta escrita. Letra Lexend, pensada para leer con fluidez. Es la más práctica y la menos musical.</p>
+  <div class="phones">
+    <div>
+      <div class="phone C"><div class="screen">
+        <div class="head"><h1>Alumnos</h1><small>Toca un alumno para registrar la clase de hoy</small></div>
+        <ul>
+          <li class="row"><span class="when">ayer</span><b>Colibrí</b><div class="chips"><span class="chip h">Le costó: el pulso con acompañamiento</span><span class="chip e">Fácil: leer las notas</span></div></li>
+          <li class="row"><span class="when">hace 3 días</span><b>Faro</b><div class="chips"><span class="chip h">Le costó: cambiar de acorde</span><span class="chip e">Fácil: cantar y rasguear</span></div></li>
+          <li class="row"><span class="when">5 nov</span><b>Nube</b><div class="chips"><span class="chip h">Le costó: el silencio</span><span class="chip e">Fácil: imitar ritmos</span></div></li>
+        </ul>
+        <div class="cta">Nuevo alumno</div>
+      </div></div>
+      <p class="cap">Lista de alumnos (las etiquetas cortas son ilustrativas)</p>
+    </div>
+    <div>
+      <div class="phone C"><div class="screen">
+        <div class="fhead"><a>‹ Alumnos</a><h1>Colibrí</h1></div>
+        <p class="sec">Guía de ejemplo, hoy</p>
+        <div class="prop"><p class="k">Para mejorar</p><p class="t">Mantener el pulso cuando la profesora acompaña.</p><p class="r">Lo anotaste como difícil el 25 de noviembre.</p><div class="acts"><span>Aceptar</span><span>Editar</span><span>Descartar</span></div></div>
+        <div class="prop e"><p class="k">Para aprovechar</p><p class="t">Leer las notas de la canción.</p><p class="r">Le resultó fácil el 25 de noviembre.</p><div class="acts"><span>Aceptar</span><span>Editar</span><span>Descartar</span></div></div>
+      </div></div>
+      <p class="cap">Ficha con la guía</p>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
