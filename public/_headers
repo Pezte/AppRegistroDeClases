@@ -1,0 +1,22 @@
+# Cabeceras para Netlify.
+# El service worker y el manifiesto no se guardan en caché, para que el teléfono
+# reciba siempre la versión nueva de la app al publicar cambios.
+/sw.js
+  Cache-Control: no-cache
+/manifest.webmanifest
+  Cache-Control: no-cache
+  Content-Type: application/manifest+json
+/index.html
+  Cache-Control: no-cache
+
+# Los archivos de assets llevan un código en el nombre que cambia en cada versión:
+# se pueden guardar en caché mucho tiempo.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Seguridad básica.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()

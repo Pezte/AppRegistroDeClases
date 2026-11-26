@@ -22,7 +22,7 @@
   --fab-shadow: 0 6px 16px rgba(15, 118, 110, 0.3);
   --radius: 12px;
   --gutter: 16px;
-  --tabbar-h: 64px;
+  --tabbar-h: 73px;
   color-scheme: light;
 }
 
@@ -140,15 +140,22 @@ svg.icon { width: 18px; height: 18px; flex: none; }
 .tabbar {
   position: fixed; z-index: 4; bottom: 0; left: 50%; transform: translateX(-50%);
   width: 100%; max-width: 560px;
-  display: flex; padding: 6px 0 calc(env(safe-area-inset-bottom) + 6px);
+  padding: 8px 0 calc(env(safe-area-inset-bottom) + 8px);
   background: var(--surface); border-top: 1px solid var(--line);
 }
+/* Las pestañas se agrupan hacia el centro en pantallas anchas. */
+.tabbar-inner { display: flex; justify-content: center; gap: 4px; max-width: 420px; margin: 0 auto; padding: 0 8px; }
 .tab {
-  flex: 1; display: grid; justify-items: center; gap: 2px; min-height: 52px; padding-top: 6px;
-  color: var(--sec); font-size: 0.75rem; text-decoration: none;
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  min-height: 56px; border-radius: 12px;
+  color: var(--sec); font-size: 0.8125rem; font-weight: 600; line-height: 1.2; text-decoration: none;
 }
-.tab svg { width: 22px; height: 22px; }
-.tab[aria-current='page'] { color: var(--pri); font-weight: 700; }
+/* Pastilla detrás del icono: la pestaña activa se distingue por forma y grosor, no solo por color. */
+.tab-ico { display: grid; place-items: center; width: 60px; height: 32px; border-radius: 16px; }
+.tab-ico svg { width: 22px; height: 22px; }
+.tab[aria-current='page'] { color: var(--ink); font-weight: 700; }
+.tab[aria-current='page'] .tab-ico { background: var(--pri-soft); color: var(--pri); }
+.tab:not([aria-current]):active .tab-ico { background: var(--surface-2); }
 
 .fab {
   position: fixed; z-index: 4;
@@ -419,3 +426,66 @@ svg.icon { width: 18px; height: 18px; flex: none; }
   .key-on { fill: var(--pri); stroke: #000; }
   .key-black { fill: #000; }
 }
+
+/* ---------- Semana ---------- */
+.weeknav { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+.weeknav-btn {
+  display: grid; place-items: center; width: 44px; height: 44px; flex: none;
+  border: 1px solid var(--field); border-radius: 12px; background: var(--surface); color: var(--ink); cursor: pointer;
+}
+.weeknav-btn svg { width: 20px; height: 20px; }
+.weeknav-label { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; line-height: 1.3; }
+.weeknav-label span { color: var(--sec); font-size: 0.9rem; }
+.weeknav-today { align-self: center; margin: 4px auto 0; display: block; }
+.empty-week { display: flex; flex-direction: column; gap: 14px; padding: 8px var(--gutter); }
+.day-head { padding-top: 4px; }
+.day-today { color: var(--pri); }
+.slot { display: flex; align-items: center; gap: 8px; padding-right: 12px; }
+.slot-main {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px;
+  min-height: 60px; padding: 8px 0 8px 14px; color: var(--ink); text-decoration: none;
+}
+.slot-main:active { background: var(--surface-2); }
+.slot-time { width: 3.1em; flex: none; font-weight: 700; font-variant-numeric: tabular-nums; }
+.slot-name { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.slot-state { flex: none; margin: 0; }
+a.act { text-decoration: none; }
+
+/* Horario en la ficha y en el editor */
+.schedule-line {
+  display: flex; align-items: center; gap: 8px; margin-top: 8px; min-height: 44px;
+  color: var(--pri); font-weight: 700; text-decoration: none;
+}
+.schedule-line span { flex: 1; }
+.schedule-line svg { width: 18px; height: 18px; }
+.schedule-current { display: flex; flex-direction: column; gap: 8px; }
+.group-flat { margin: 0; }
+.schedule-slot { justify-content: space-between; align-items: center; }
+.schedule-form { display: flex; flex-direction: column; gap: 14px; }
+.days { border: 0; margin: 0; padding: 0; min-width: 0; }
+.days legend { padding: 0; margin-bottom: 6px; }
+.days-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.day-chip { position: relative; }
+.day-chip span[aria-hidden] {
+  display: grid; place-items: center; height: 44px; border-radius: 10px;
+  border: 1px solid var(--field); background: var(--surface); color: var(--ink); font-weight: 700; cursor: pointer;
+}
+.day-chip input:checked + span { background: var(--pri); border-color: var(--pri); color: var(--on-pri); }
+.day-chip input:focus-visible + span { outline: 3px solid var(--pri); outline-offset: 2px; }
+.field select {
+  min-height: 48px; padding: 10px 12px; border: 1px solid var(--field); border-radius: 10px;
+  background: var(--surface); color: var(--ink); font: inherit;
+}
+.field select { font-size: 16px; }
+.days .day-chip input { width: 1px; padding: 0; border: 0; }
+
+/* Clases canceladas o movidas, y detalle de una clase */
+.slot-body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.slot-note { color: var(--sec); font-size: 0.85rem; line-height: 1.3; }
+.slot-cancelled .slot-time, .slot-cancelled .slot-name { color: var(--sec); text-decoration: line-through; }
+.slot-cancelled .avatar { opacity: 0.45; }
+.occ-card { flex-direction: row; gap: 12px; align-items: center; }
+.occ-when { font-weight: 700; font-size: 1.1rem; }
+.occ-cancelled .occ-when { text-decoration: line-through; color: var(--sec); }
+.occ-header, .occ-footer { padding-left: 4px; padding-right: 4px; }
+.group-row-danger { color: var(--danger); }

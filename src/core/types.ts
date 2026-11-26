@@ -8,6 +8,28 @@ export interface Student {
   createdAt: string; // fecha y hora ISO
   /** true si viene de los alumnos de ejemplo. */
   sample?: boolean;
+  /** Clases fijas de cada semana. */
+  slots?: Slot[];
+  /** Cambios de una sola semana: clases canceladas o movidas. */
+  changes?: SlotChange[];
+}
+
+/** Cambio puntual de una clase fija. Sin `moveTo`, la clase se cancela ese día. */
+export interface SlotChange {
+  id: string;
+  slotId: string;
+  /** Día en que tocaba la clase, AAAA-MM-DD. */
+  date: string;
+  moveTo?: { date: string; time: string };
+}
+
+/** Una clase fija semanal: día y hora. */
+export interface Slot {
+  id: string;
+  /** 1 = lunes … 7 = domingo. */
+  weekday: number;
+  /** Hora de inicio, HH:MM. */
+  time: string;
 }
 
 export interface Lesson {

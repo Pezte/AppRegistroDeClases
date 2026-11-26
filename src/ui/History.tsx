@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { deleteLesson, getStudent, latestGuide, lessonsSince, listLessons } from '../core/repo';
 import type { Guide, Lesson, Student } from '../core/types';
-import { Fab, LessonStaff, TopBar } from './chrome';
-import { longDate, relativeDay } from './format';
+import { Fab, Icon, LessonStaff, TopBar } from './chrome';
+import { longDate, relativeDay, slotsText } from './format';
 import { GuidePanel } from './GuidePanel';
 import { Missing } from './LessonForm';
 import { paths } from './router';
@@ -44,6 +44,11 @@ export function History({ studentId, saved }: { studentId: string; saved?: boole
     <>
       <TopBar title={student.alias} back>
         <p className="muted">{summary}</p>
+        <a className="schedule-line" href={paths.studentSchedule(studentId)}>
+          <Icon name="clock" />
+          <span>{student.slots?.length ? slotsText(student.slots) : 'Añadir su día y hora de clase'}</span>
+          <Icon name="chevron" />
+        </a>
         {lessons.length > 0 && (
           <div className="staff-wrap">
             <LessonStaff count={lessons.length} />

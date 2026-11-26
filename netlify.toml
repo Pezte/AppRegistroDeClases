@@ -1,0 +1,5 @@
+# Configuración para Netlify. Solo hace falta si más adelante la web se publica
+# desde git o desde la línea de comandos; para arrastrar la carpeta dist no se usa.
+[build]
+  command = "npm run build"
+  publish = "dist"

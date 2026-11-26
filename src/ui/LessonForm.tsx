@@ -5,11 +5,11 @@ import { TopBar } from './chrome';
 import { relativeDay } from './format';
 import { go, paths } from './router';
 
-export function LessonForm({ studentId }: { studentId: string }) {
+export function LessonForm({ studentId, initialDate }: { studentId: string; initialDate?: string }) {
   const [student, setStudent] = useState<Student | null | undefined>(undefined);
   const [last, setLast] = useState<Lesson | undefined>();
   const [plan, setPlan] = useState<GuideItem[]>([]);
-  const [date, setDate] = useState(today());
+  const [date, setDate] = useState(initialDate && initialDate <= today() ? initialDate : today());
   const [seen, setSeen] = useState('');
   const [hard, setHard] = useState('');
   const [easy, setEasy] = useState('');

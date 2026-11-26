@@ -12,9 +12,11 @@ interface SampleLesson {
   note?: string;
 }
 
-const SAMPLE: { alias: string; lessons: SampleLesson[] }[] = [
+// Cada alumno tiene una clase fija semanal, el mismo día de la semana que su última clase.
+const SAMPLE: { alias: string; time: string; lessons: SampleLesson[] }[] = [
   {
     alias: 'Colibrí',
+    time: '17:00',
     lessons: [
       {
         daysAgo: 14,
@@ -39,6 +41,7 @@ const SAMPLE: { alias: string; lessons: SampleLesson[] }[] = [
   },
   {
     alias: 'Faro',
+    time: '18:30',
     lessons: [
       {
         daysAgo: 10,
@@ -56,6 +59,7 @@ const SAMPLE: { alias: string; lessons: SampleLesson[] }[] = [
   },
   {
     alias: 'Nube',
+    time: '10:00',
     lessons: [
       {
         daysAgo: 21,
@@ -75,7 +79,7 @@ function shift(todayIso: string, days: number): string {
   return `${date.getFullYear()}-${p(date.getMonth() + 1)}-${p(date.getDate())}`;
 }
 
-export function buildSampleData(newId: () => string, todayIso: string) {
+export function buildSampleData(newId: () => string, todayIso: string, weekdayOf: (iso: string) => number) {
   const students: Student[] = [];
   const lessons: Lesson[] = [];
   for (const s of SAMPLE) {
@@ -85,6 +89,7 @@ export function buildSampleData(newId: () => string, todayIso: string) {
       alias: s.alias,
       createdAt: `${shift(todayIso, firstDay)}T09:00:00.000Z`,
       sample: true,
+      slots: [{ id: newId(), weekday: weekdayOf(shift(todayIso, Math.min(...s.lessons.map((l) => l.daysAgo)))), time: s.time }],
     };
     students.push(student);
     for (const l of s.lessons) {

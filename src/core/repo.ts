@@ -4,7 +4,7 @@
 import { getAll, getByIndex, getOne, putMany, removeMany } from './db';
 import { exampleProvider, type GuideDraft, type GuideProvider } from './guide';
 import { buildRequest, parseResponse } from './manual';
-import type { Backup, Guide, GuideItem, Lesson, Student } from './types';
+import type { Backup, Guide, GuideItem, Lesson, Slot, SlotChange, Student } from './types';
 import { buildSampleData } from './sample';
 
 export const newId = () =>
@@ -83,6 +83,156 @@ export async function createStudent(alias: string): Promise<Student> {
 
 function normalize(s: string) {
   return s.trim().toLocaleLowerCase('es').normalize('NFD').replace(/[̀-ͯ]/g, '');
+}
+
+// --- Semana ---
+
+const pad = (n: number) => String(n).padStart(2, '0');
+const isoOf = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const dateOf = (iso: string) => {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(y, m - 1, d);
+};
+
+/** Suma días a una fecha AAAA-MM-DD. */
+export function addDays(iso: string, days: number): string {
+  const d = dateOf(iso);
+  d.setDate(d.getDate() + days);
+  return isoOf(d);
+}
+
+/** 1 = lunes … 7 = domingo. */
+export const weekdayOf = (iso: string) => ((dateOf(iso).getDay() + 6) % 7) + 1;
+
+/** Lunes de la semana de una fecha. */
+export const mondayOf = (iso: string) => addDays(iso, 1 - weekdayOf(iso));
+
+const byTime = (a: Slot, b: Slot) => a.weekday - b.weekday || a.time.localeCompare(b.time);
+
+/** Cambia las clases fijas de un alumno. */
+export async function setSlots(studentId: string, slots: Omit<Slot, 'id'>[] | Slot[]): Promise<Student> {
+  const student = await getStudent(studentId);
+  if (!student) throw new Error('El alumno no existe.');
+  const clean: Slot[] = slots.map((s) => {
+    if (!(s.weekday >= 1 && s.weekday <= 7) || !/^\d{2}:\d{2}$/.test(s.time)) {
+      throw new Error('Elige un día y una hora.');
+    }
+    return { id: 'id' in s && s.id ? s.id : newId(), weekday: s.weekday, time: s.time };
+  });
+  const seen = new Set<string>();
+  for (const s of clean) {
+    const key = `${s.weekday} ${s.time}`;
+    if (seen.has(key)) throw new Error('Ese día y esa hora ya están en su horario.');
+    seen.add(key);
+  }
+  const ids = new Set(clean.map((s) => s.id));
+  const changes = (student.changes ?? []).filter((c) => ids.has(c.slotId));
+  const updated: Student = { ...student, slots: clean.sort(byTime), changes };
+  await putMany([{ store: 'students', value: updated }]);
+  return updated;
+}
+
+/**
+ * Cancela (sin `moveTo`) o mueve una clase fija solo para el día `date`.
+ * Con `moveTo === null`, quita el cambio y la clase vuelve a su horario de siempre.
+ */
+export async function changeOccurrence(
+  studentId: string,
+  slotId: string,
+  date: string,
+  change: { moveTo?: { date: string; time: string } } | null,
+): Promise<Student> {
+  const student = await getStudent(studentId);
+  if (!student) throw new Error('El alumno no existe.');
+  if (!student.slots?.some((s) => s.id === slotId)) throw new Error('Esa clase ya no está en su horario.');
+  if (change?.moveTo) {
+    const { date: d, time } = change.moveTo;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || !/^\d{2}:\d{2}$/.test(time)) throw new Error('Elige el nuevo día y la nueva hora.');
+  }
+  const rest = (student.changes ?? []).filter((c) => !(c.slotId === slotId && c.date === date));
+  const next: SlotChange[] = change ? [...rest, { id: newId(), slotId, date, moveTo: change.moveTo }] : rest;
+  const updated: Student = { ...student, changes: next };
+  await putMany([{ store: 'students', value: updated }]);
+  return updated;
+}
+
+export interface WeekItem {
+  slot: Slot;
+  student: Student;
+  /** Día en que toca según su horario fijo. Identifica la clase de esa semana. */
+  baseDate: string;
+  /** Día y hora reales, con los cambios aplicados. */
+  date: string;
+  time: string;
+  cancelled: boolean;
+  /** Si se movió, el día en que tocaba. */
+  movedFrom?: string;
+  /** Clase apuntada ese día, si la hay. */
+  lesson?: Lesson;
+}
+
+export interface WeekDay {
+  date: string;
+  items: WeekItem[];
+}
+
+/** Una clase fija en una semana concreta, con su cambio si lo tiene. */
+function occurrence(student: Student, slot: Slot, baseDate: string, lessonOn: Map<string, Lesson>): WeekItem {
+  const change = student.changes?.find((c) => c.slotId === slot.id && c.date === baseDate);
+  const date = change?.moveTo?.date ?? baseDate;
+  return {
+    slot,
+    student,
+    baseDate,
+    date,
+    time: change?.moveTo?.time ?? slot.time,
+    cancelled: !!change && !change.moveTo,
+    movedFrom: change?.moveTo ? baseDate : undefined,
+    lesson: lessonOn.get(`${student.id} ${date}`),
+  };
+}
+
+async function lessonIndex() {
+  const lessons = await getAll<Lesson>('lessons');
+  return new Map(lessons.map((l) => [`${l.studentId} ${l.date}`, l]));
+}
+
+/**
+ * Los siete días de la semana que empieza en `monday`, con sus clases.
+ * Una clase movida aparece en su nuevo día; una cancelada, en su día, marcada.
+ */
+export async function weekPlan(monday: string): Promise<WeekDay[]> {
+  const [students, lessonOn] = await Promise.all([getAll<Student>('students'), lessonIndex()]);
+  const sunday = addDays(monday, 6);
+  const items: WeekItem[] = [];
+  for (const student of students) {
+    for (const slot of student.slots ?? []) {
+      // Su día en esta semana, y también clases de otras semanas movidas a esta.
+      items.push(occurrence(student, slot, addDays(monday, slot.weekday - 1), lessonOn));
+      for (const c of student.changes ?? []) {
+        if (c.slotId !== slot.id || !c.moveTo) continue;
+        if (c.date >= monday && c.date <= sunday) continue; // ya está arriba
+        if (c.moveTo.date >= monday && c.moveTo.date <= sunday) items.push(occurrence(student, slot, c.date, lessonOn));
+      }
+    }
+  }
+  return Array.from({ length: 7 }, (_, i) => {
+    const date = addDays(monday, i);
+    return {
+      date,
+      items: items
+        .filter((it) => it.date === date)
+        .sort((a, b) => a.time.localeCompare(b.time) || a.student.alias.localeCompare(b.student.alias, 'es')),
+    };
+  });
+}
+
+/** Una clase concreta de la semana, para su pantalla de detalle. */
+export async function getOccurrence(studentId: string, slotId: string, baseDate: string): Promise<WeekItem | undefined> {
+  const [student, lessonOn] = await Promise.all([getStudent(studentId), lessonIndex()]);
+  const slot = student?.slots?.find((s) => s.id === slotId);
+  if (!student || !slot) return undefined;
+  return occurrence(student, slot, baseDate, lessonOn);
 }
 
 // --- Clases ---
@@ -287,7 +437,7 @@ export async function hasSampleData(): Promise<boolean> {
 
 export async function loadSampleData(): Promise<void> {
   await removeSampleData();
-  const { students, lessons } = buildSampleData(newId, today());
+  const { students, lessons } = buildSampleData(newId, today(), weekdayOf);
   await putMany([
     ...students.map((value) => ({ store: 'students' as const, value })),
     ...lessons.map((value) => ({ store: 'lessons' as const, value })),

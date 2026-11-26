@@ -53,6 +53,19 @@ const ICONS = {
     </>
   ),
   back: <path d="m15 18-6-6 6-6" />,
+  forward: <path d="m9 18 6-6-6-6" />,
+  clock: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </>
+  ),
+  trash: (
+    <>
+      <path d="M4 7h16M10 11v6M14 11v6" />
+      <path d="M6 7l1 13h10l1-13M9 7V4h6v3" />
+    </>
+  ),
   chevron: <path d="m9 6 6 6-6 6" />,
 };
 
@@ -98,17 +111,23 @@ export function TopBar({ title, back, children }: TopBarProps) {
   );
 }
 
-export function TabBar({ current }: { current: 'home' | 'settings' }) {
+export function TabBar({ current }: { current: 'home' | 'week' | 'settings' }) {
   return (
     <nav className="tabbar" aria-label="Secciones">
-      <a className="tab" href={paths.home} aria-current={current === 'home' ? 'page' : undefined}>
-        <Icon name="users" />
-        Alumnos
-      </a>
-      <a className="tab" href={paths.settings} aria-current={current === 'settings' ? 'page' : undefined}>
-        <Icon name="settings" />
-        Ajustes
-      </a>
+      <div className="tabbar-inner">
+        <a className="tab" href={paths.home} aria-current={current === 'home' ? 'page' : undefined}>
+          <span className="tab-ico"><Icon name="users" /></span>
+          <span className="tab-label">Alumnos</span>
+        </a>
+        <a className="tab" href={paths.week} aria-current={current === 'week' ? 'page' : undefined}>
+          <span className="tab-ico"><Icon name="calendar" /></span>
+          <span className="tab-label">Semana</span>
+        </a>
+        <a className="tab" href={paths.settings} aria-current={current === 'settings' ? 'page' : undefined}>
+          <span className="tab-ico"><Icon name="settings" /></span>
+          <span className="tab-label">Ajustes</span>
+        </a>
+      </div>
     </nav>
   );
 }
