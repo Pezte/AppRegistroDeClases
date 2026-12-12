@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import {
   backupFileName,
+  countData,
+  deleteAllData,
   exportBackup,
   hasSampleData,
   importBackup,
@@ -20,6 +22,7 @@ function summary(students: number, lessons: number, guides: number) {
 export function Settings() {
   const [message, setMessage] = useState<Message>(null);
   const [sample, setSample] = useState(false);
+  const [confirming, setConfirming] = useState<{ students: number; lessons: number; guides: number } | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -54,6 +57,19 @@ export function Settings() {
     } catch (err) {
       setMessage({ kind: 'error', text: err instanceof Error ? err.message : 'No se ha podido leer la copia.' });
     }
+  };
+
+  const askDelete = async () => {
+    setMessage(null);
+    setConfirming(await countData());
+  };
+
+  const deleteAll = async () => {
+    await deleteAllData();
+    setConfirming(null);
+    setSample(false);
+    setMessage({ kind: 'ok', text: 'Listo. Se ha borrado todo lo que había en este teléfono.' });
+    window.scrollTo(0, 0);
   };
 
   const toggleSample = async () => {
@@ -116,6 +132,47 @@ export function Settings() {
           <p className="group-footer">Tres alumnos inventados para ver cómo funciona la app. Los tuyos no se tocan.</p>
         </section>
 
+        <section className="group-section" aria-labelledby="g-privacidad">
+          <h2 id="g-privacidad" className="group-header">Privacidad</h2>
+          <ul className="group">
+            <li className="group-row group-row-static">
+              <span>
+                <b>Qué se guarda</b>
+                <span className="muted">
+                  El apodo de cada alumno, lo que apuntas de sus clases, su horario y las ideas de la guía. Nunca nombres reales, fotos ni edades.
+                </span>
+              </span>
+            </li>
+            <li className="group-row group-row-static">
+              <span>
+                <b>Dónde se guarda</b>
+                <span className="muted">
+                  Solo en este teléfono. La app no tiene cuentas ni servidor, y no envía nada por su cuenta.
+                </span>
+              </span>
+            </li>
+            <li className="group-row group-row-static">
+              <span>
+                <b>Qué sale del teléfono</b>
+                <span className="muted">
+                  Solo la consulta para pedir ideas a la IA, cuando tú la envías. Lleva el apodo y las clases apuntadas, y pasa por el chat que elijas y por Claude.
+                </span>
+              </span>
+            </li>
+            <li className="group-row group-row-static">
+              <span>
+                <b>Las copias</b>
+                <span className="muted">
+                  El archivo de copia no va protegido con contraseña. Guárdalo en un sitio de confianza.
+                </span>
+              </span>
+            </li>
+          </ul>
+          <p className="group-footer">
+            Con alumnos reales, antes de usar la app hace falta el permiso de las familias y de la empresa.
+          </p>
+        </section>
+
         <section className="group-section" aria-labelledby="g-instalar">
           <h2 id="g-instalar" className="group-header">Instalar en el teléfono</h2>
           <ul className="group">
@@ -132,6 +189,49 @@ export function Settings() {
               </span>
             </li>
           </ul>
+        </section>
+
+        <section className="group-section" aria-labelledby="g-borrar">
+          <h2 id="g-borrar" className="group-header">Borrar datos</h2>
+          {confirming ? (
+            <div className="card danger-card" role="alertdialog" aria-labelledby="borrar-titulo" aria-describedby="borrar-texto">
+              <p id="borrar-titulo" className="field-label">¿Borrar todo?</p>
+              <p id="borrar-texto" className="muted">
+                {confirming.students + confirming.lessons + confirming.guides === 0
+                  ? 'No hay nada guardado en este teléfono.'
+                  : `Se borrarán ${summary(confirming.students, confirming.lessons, confirming.guides)} de este teléfono, con sus horarios. No se puede deshacer. Si quieres conservarlos, descarga antes una copia.`}
+              </p>
+              <div className="acts">
+                {confirming.students + confirming.lessons + confirming.guides > 0 && (
+                  <>
+                    <button className="act" onClick={download}>
+                      <Icon name="backup" />
+                      Descargar copia
+                    </button>
+                    <button className="act act-danger" onClick={deleteAll}>
+                      <Icon name="trash" />
+                      Borrar todo
+                    </button>
+                  </>
+                )}
+                <button className="act" onClick={() => setConfirming(null)} autoFocus>
+                  Cancelar
+                </button>
+              </div>
+            </div>
+          ) : (
+            <ul className="group">
+              <li>
+                <button className="group-row group-row-danger" onClick={askDelete}>
+                  <Icon name="trash" />
+                  <span>Borrar todos los datos</span>
+                </button>
+              </li>
+            </ul>
+          )}
+          <p className="group-footer">
+            Para cuando termine el piloto, cambies de teléfono o una familia retire su permiso.
+          </p>
         </section>
 
         <p className="footnote">Prototipo en pruebas. Usa siempre apodos, nunca nombres reales.</p>

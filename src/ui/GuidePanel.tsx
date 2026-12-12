@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { itemText, manualRequest, requestGuide, saveManualGuide, updateGuideItem } from '../core/repo';
 import type { Guide, GuideItem, GuideItemKind } from '../core/types';
-import { Icon, type IconName } from './chrome';
+import { Icon, RestArt, type IconName } from './chrome';
 import { relativeDay } from './format';
 
 const KIND: Record<GuideItemKind, { label: string; icon: IconName }> = {
-  mejorar: { label: 'Para reforzar', icon: 'up' },
+  mejorar: { label: 'Para reforzar', icon: 'crescendo' },
   aprovechar: { label: 'Su punto fuerte', icon: 'star' },
-  clase: { label: 'Idea para la próxima clase', icon: 'calendar' },
+  clase: { label: 'Idea para la próxima clase', icon: 'note' },
 };
 
 interface Props {
@@ -48,7 +48,10 @@ export function GuidePanel({ studentId, guide, lessonCount, newLessons, onChange
       )}
 
       {!guide && lessonCount === 0 && (
-        <p className="hint">Cuando apuntes su primera clase, podrás pedir ideas para la siguiente.</p>
+        <div className="rest-empty">
+          <RestArt />
+          <p className="hint">Aún no hay clases apuntadas. Cuando apuntes la primera, podrás pedir ideas para la siguiente.</p>
+        </div>
       )}
       {!guide && lessonCount > 0 && (
         <p className="hint">

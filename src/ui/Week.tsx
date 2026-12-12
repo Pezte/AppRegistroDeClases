@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { addDays, mondayOf, today, weekPlan, type WeekDay } from '../core/repo';
-import { Avatar, Fab, Icon, TabBar, TopBar } from './chrome';
+import { Avatar, Fab, Icon, MetronomeArt, NotesDecor, TabBar, TopBar } from './chrome';
 import { dayTitle, longDate, weekRange } from './format';
 import { paths } from './router';
 
@@ -33,7 +33,7 @@ export function Week({ initialMonday }: { initialMonday?: string }) {
 
   return (
     <>
-      <TopBar title="Semana">
+      <TopBar title="Calendario">
         <div className="weeknav">
           <button className="weeknav-btn" onClick={() => setMonday(addDays(monday, -7))} aria-label="Semana anterior">
             <Icon name="back" />
@@ -59,6 +59,7 @@ export function Week({ initialMonday }: { initialMonday?: string }) {
       <main className="page page-flush">
         {days && !any && (
           <div className="empty-week">
+            <MetronomeArt />
             <p className="hint">
               Aquí verás tus clases de la semana. Añade el día y la hora de cada alumno y se repetirán cada semana.
             </p>
@@ -108,6 +109,7 @@ export function Week({ initialMonday }: { initialMonday?: string }) {
               </ul>
             </section>
           ))}
+        {days && any && <NotesDecor />}
       </main>
       {days && any && <Fab href={paths.schedule} label="Añadir clase fija" overTabBar />}
       <TabBar current="week" />

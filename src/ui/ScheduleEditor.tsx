@@ -28,7 +28,7 @@ export function ScheduleEditor({ studentId }: { studentId?: string }) {
   const slots = student?.slots ?? [];
   const back = studentId
     ? { href: paths.history(studentId), label: student?.alias ?? 'Alumno' }
-    : { href: paths.week, label: 'Semana' };
+    : { href: paths.week, label: 'Calendario' };
 
   const save = async (next: Slot[] | Omit<Slot, 'id'>[], done: string) => {
     if (!student) return;

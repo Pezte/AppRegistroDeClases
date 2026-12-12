@@ -1,7 +1,7 @@
 // Lógica de la app: alumnos, clases, guías y copias de seguridad.
 // La interfaz solo habla con este archivo, nunca directamente con el almacenamiento.
 
-import { getAll, getByIndex, getOne, putMany, removeMany } from './db';
+import { clearStores, getAll, getByIndex, getOne, putMany, removeMany } from './db';
 import { exampleProvider, type GuideDraft, type GuideProvider } from './guide';
 import { buildRequest, parseResponse } from './manual';
 import type { Backup, Guide, GuideItem, Lesson, Slot, SlotChange, Student } from './types';
@@ -426,6 +426,29 @@ function isBackup(d: unknown): d is Omit<Backup, 'guides'> & { guides?: Guide[] 
       (Array.isArray(b.guides) &&
         b.guides.every((g) => typeof g?.id === 'string' && typeof g?.studentId === 'string' && Array.isArray(g?.items))))
   );
+}
+
+// --- Borrar todo ---
+
+export interface DataCount {
+  students: number;
+  lessons: number;
+  guides: number;
+}
+
+/** Cuántos alumnos, clases y guías hay guardados en este teléfono. */
+export async function countData(): Promise<DataCount> {
+  const [students, lessons, guides] = await Promise.all([
+    getAll<Student>('students'),
+    getAll<Lesson>('lessons'),
+    getAll<Guide>('guides'),
+  ]);
+  return { students: students.length, lessons: lessons.length, guides: guides.length };
+}
+
+/** Borra todos los alumnos, clases, horarios y guías de este teléfono. No se puede deshacer. */
+export function deleteAllData(): Promise<void> {
+  return clearStores(['students', 'lessons', 'guides']);
 }
 
 // --- Alumnos de ejemplo ---

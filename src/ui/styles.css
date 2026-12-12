@@ -489,3 +489,42 @@ a.act { text-decoration: none; }
 .occ-cancelled .occ-when { text-decoration: line-through; color: var(--sec); }
 .occ-header, .occ-footer { padding-left: 4px; padding-right: 4px; }
 .group-row-danger { color: var(--danger); }
+
+/* ---------- Detalles musicales ---------- */
+.empty-art { display: block; width: 96px; height: 96px; margin: 8px auto 0; }
+.empty-week { text-align: center; align-items: center; }
+.empty-week .btn { align-self: stretch; }
+.art-soft { fill: var(--pri-soft); }
+.art-line { fill: none; stroke: var(--sec); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.art-accent { fill: none; stroke: var(--pri); stroke-width: 3; stroke-linecap: round; }
+.art-accent-fill { fill: var(--pri); }
+
+.rest-empty { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 12px 8px 4px; text-align: center; }
+.rest-art { display: block; width: 220px; max-width: 100%; height: auto; }
+.art-staff { stroke: #b7c6c6; stroke-width: 1.2; }
+.art-staff-thick { stroke-width: 3; }
+@media (prefers-color-scheme: dark) { .art-staff { stroke: #3a3a3a; } }
+
+/* Figuras repartidas por el hueco libre bajo la lista de Alumnos y Semana. Ocupan solo
+   el espacio sobrante, así que nunca quedan detrás de un texto. Si queda poco hueco,
+   no se muestran. */
+.notes-field {
+  flex: 1; position: relative; overflow: hidden; pointer-events: none;
+  min-height: 0;
+  margin-bottom: -84px; /* entra en el margen inferior de la página, hasta 12 px sobre la barra */
+  opacity: 0.22;
+}
+.notes-field svg { position: absolute; height: auto; color: var(--fig); overflow: visible; }
+@media (prefers-color-scheme: dark) {
+  .notes-field { opacity: 0.2; }
+  .notes-field svg { color: var(--pri); }
+}
+
+
+/* Borrar datos */
+.danger-card { margin: 0 var(--gutter); border-color: var(--danger); }
+.act-danger { background: var(--danger); border-color: var(--danger); color: var(--on-danger); }
+:root { --on-danger: #ffffff; }
+@media (prefers-color-scheme: dark) { :root { --on-danger: #000000; } }
+.danger-card .acts { flex-direction: column; align-items: stretch; }
+.danger-card .act { justify-content: center; min-height: 44px; }

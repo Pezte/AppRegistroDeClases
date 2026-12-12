@@ -1,5 +1,5 @@
 // Piezas comunes de la interfaz: iconos, barra superior, pestañas y botón flotante.
-import type { CSSProperties, ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { paths } from './router';
 
 const ICONS = {
@@ -50,6 +50,22 @@ const ICONS = {
     <>
       <rect x="3" y="5" width="18" height="16" rx="2" />
       <path d="M3 10h18M8 3v4M16 3v4" />
+    </>
+  ),
+  /** Regulador de crescendo: para lo que hay que reforzar. */
+  crescendo: <path d="M20 5 4 12l16 7" />,
+  /** Corchea. */
+  note: (
+    <>
+      <ellipse cx="8.5" cy="17.5" rx="3.5" ry="2.6" transform="rotate(-20 8.5 17.5)" />
+      <path d="M11.6 16.5V4c.6 2.6 4.6 3.6 4.6 7.6" />
+    </>
+  ),
+  /** Metrónomo. */
+  metronome: (
+    <>
+      <path d="M9.2 3h5.6L19 21H5Z" />
+      <path d="M7 16h10M12 16l4.5-9" />
     </>
   ),
   back: <path d="m15 18-6-6 6-6" />,
@@ -121,7 +137,7 @@ export function TabBar({ current }: { current: 'home' | 'week' | 'settings' }) {
         </a>
         <a className="tab" href={paths.week} aria-current={current === 'week' ? 'page' : undefined}>
           <span className="tab-ico"><Icon name="calendar" /></span>
-          <span className="tab-label">Semana</span>
+          <span className="tab-label">Calendario</span>
         </a>
         <a className="tab" href={paths.settings} aria-current={current === 'settings' ? 'page' : undefined}>
           <span className="tab-ico"><Icon name="settings" /></span>
@@ -190,6 +206,188 @@ export function LessonStaff({ count }: { count: number }) {
   );
 }
 
+
+/**
+ * Figuras musicales repartidas por el hueco libre de las listas, con aire infantil:
+ * formas redondas, inclinadas como si bailaran, alguna con cara, y estrellitas.
+ * Solo ocupan el espacio sobrante, así que nunca quedan detrás de un texto.
+ * En claro cada una lleva un color de los avatares; en oscuro, todas verde azulado.
+ */
+const blob = (cx: number, cy: number, rx = 18, ry = 14) => (
+  <ellipse cx={cx} cy={cy} rx={rx} ry={ry} transform={`rotate(-18 ${cx} ${cy})`} />
+);
+/** Ojos y sonrisa, en el color del fondo, sobre una cabeza de nota. */
+const face = (cx: number, cy: number) => (
+  <g fill="var(--bg)" stroke="var(--bg)">
+    <circle cx={cx - 6} cy={cy - 3} r="2.4" stroke="none" />
+    <circle cx={cx + 5} cy={cy - 5} r="2.4" stroke="none" />
+    <path d={`M${cx - 6} ${cy + 3} q6 6 12 -2`} fill="none" strokeWidth="2.4" strokeLinecap="round" />
+  </g>
+);
+const star = (cx: number, cy: number, r: number) => {
+  const p = Array.from({ length: 10 }, (_, i) => {
+    const a = (Math.PI / 5) * i - Math.PI / 2;
+    const rr = i % 2 ? r * 0.45 : r;
+    return `${(cx + rr * Math.cos(a)).toFixed(1)},${(cy + rr * Math.sin(a)).toFixed(1)}`;
+  });
+  return <polygon points={p.join(' ')} strokeLinejoin="round" />;
+};
+
+// Tamaño: [porcentaje de la altura del hueco, máximo en px], para que quepan siempre.
+const FIGURES: { name: string; box: string; size: [number, number]; left: string; top: string; tilt: number; color: string; art: ReactNode }[] = [
+  {
+    name: 'corcheas',
+    box: '0 0 150 160',
+    size: [42, 150],
+    left: '4%',
+    top: '44%',
+    tilt: -8,
+    color: '#0f766e',
+    art: (
+      <>
+        {blob(26, 132, 20, 16)}
+        <rect x="40" y="26" width="8" height="104" rx="4" />
+        {blob(108, 112, 20, 16)}
+        <rect x="122" y="6" width="8" height="104" rx="4" />
+        <path d="M44 22 126 4q6 0 6 6v8q0 5-6 6L50 42q-6 1-6-5Z" />
+        {face(26, 132)}
+        {face(108, 112)}
+      </>
+    ),
+  },
+  {
+    name: 'corchea',
+    box: '0 0 70 120',
+    size: [20, 66],
+    left: '52%',
+    top: '42%',
+    tilt: 12,
+    color: '#be123c',
+    art: (
+      <>
+        {blob(24, 98, 20, 16)}
+        <rect x="38" y="8" width="8" height="90" rx="4" />
+        <path d="M42 6c4 16 24 22 24 44 0 8-3 14-7 19 2-7 3-12 1-18-3-12-14-16-18-19Z" />
+        {face(24, 98)}
+      </>
+    ),
+  },
+  {
+    name: 'redonda',
+    box: '0 0 70 50',
+    size: [19, 64],
+    left: '70%',
+    top: '6%',
+    tilt: -10,
+    color: '#b45309',
+    art: (
+      <>
+        <ellipse cx="35" cy="25" rx="30" ry="20" />
+        <ellipse cx="35" cy="25" rx="12" ry="14" transform="rotate(25 35 25)" fill="var(--bg)" />
+      </>
+    ),
+  },
+  {
+    name: 'negra',
+    box: '0 0 50 100',
+    size: [13, 44],
+    left: '40%',
+    top: '14%',
+    tilt: 10,
+    color: '#6d28d9',
+    art: (
+      <>
+        {blob(20, 82, 17, 13)}
+        <rect x="31" y="6" width="7" height="76" rx="3.5" />
+      </>
+    ),
+  },
+  {
+    name: 'sostenido',
+    box: '0 0 64 90',
+    size: [16, 52],
+    left: '8%',
+    top: '8%',
+    tilt: -12,
+    color: '#1d4ed8',
+    art: (
+      <g strokeLinecap="round" stroke="currentColor" fill="none">
+        <path d="M22 10v72M42 6v72" strokeWidth="7" />
+        <path d="M8 38 56 26M8 64 56 52" strokeWidth="11" />
+      </g>
+    ),
+  },
+  { name: 'estrella1', box: '0 0 30 30', size: [8, 26], left: '30%', top: '4%', tilt: 0, color: '#b45309', art: star(15, 15, 13) },
+  { name: 'estrella2', box: '0 0 30 30', size: [6, 20], left: '86%', top: '40%', tilt: 15, color: '#0f766e', art: star(15, 15, 13) },
+  { name: 'estrella3', box: '0 0 30 30', size: [7, 22], left: '42%', top: '84%', tilt: -10, color: '#6d28d9', art: star(15, 15, 13) },
+];
+
+export function NotesDecor() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [height, setHeight] = useState(0);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setHeight(el.clientHeight));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  // Con poco hueco no se dibuja nada: las figuras quedarían apretadas.
+  const show = height >= 200;
+  return (
+    <div ref={ref} className="notes-field" aria-hidden="true">
+      {show &&
+        FIGURES.map((f) => (
+          <svg
+            key={f.name}
+            viewBox={f.box}
+            fill="currentColor"
+            style={
+              {
+                left: f.left,
+                top: f.top,
+                width: Math.min((f.size[0] / 100) * height, f.size[1]),
+                transform: `rotate(${f.tilt}deg)`,
+                '--fig': f.color,
+              } as CSSProperties
+            }
+          >
+            {f.art}
+          </svg>
+        ))}
+    </div>
+  );
+}
+
+/** Metrónomo grande, para la semana vacía. */
+export function MetronomeArt() {
+  return (
+    <svg className="empty-art" viewBox="0 0 120 120" aria-hidden="true">
+      <path className="art-soft" d="M47 14h26l24 92H23Z" />
+      <path className="art-line" d="M47 14h26l24 92H23Z" />
+      <path className="art-line" d="M31 82h58" />
+      <path className="art-accent" d="M60 82 84 32" />
+      <rect className="art-accent-fill" x="70" y="46" width="12" height="9" rx="2" transform="rotate(26 76 50.5)" />
+      <circle className="art-accent-fill" cx="60" cy="82" r="3.5" />
+    </svg>
+  );
+}
+
+/** Pentagrama con un silencio de redonda: aún no hay clases. */
+export function RestArt() {
+  const lines = [0, 1, 2, 3, 4].map((i) => 12 + i * 10);
+  return (
+    <svg className="rest-art" viewBox="0 0 200 64" aria-hidden="true">
+      {lines.map((ly) => (
+        <line key={ly} className="art-staff" x1="0" x2="200" y1={ly} y2={ly} />
+      ))}
+      <line className="art-staff" x1="0.5" x2="0.5" y1={lines[0]} y2={lines[4]} />
+      <rect className="art-accent-fill" x="86" y="22" width="28" height="8" rx="1" />
+      <line className="art-staff" x1="196" x2="196" y1={lines[0]} y2={lines[4]} />
+      <line className="art-staff art-staff-thick" x1="199" x2="199" y1={lines[0]} y2={lines[4]} />
+    </svg>
+  );
+}
 
 /**
  * Ilustración de la primera pantalla: dos octavas de teclado con un acorde de do mayor

@@ -94,3 +94,11 @@ export async function requestPersistence(): Promise<boolean> {
   }
   return false;
 }
+
+/** Vacía por completo los almacenes indicados. */
+export async function clearStores(stores: StoreName[]): Promise<void> {
+  const db = await open();
+  const tx = db.transaction(stores, 'readwrite');
+  for (const s of stores) tx.objectStore(s).clear();
+  return done(tx);
+}

@@ -22,7 +22,7 @@ export function Occurrence({ studentId, slotId, baseDate }: { studentId: string;
   if (item === null) {
     return (
       <>
-        <TopBar title="Clase no encontrada" back={{ href: paths.week, label: 'Semana' }} />
+        <TopBar title="Clase no encontrada" back={{ href: paths.week, label: 'Calendario' }} />
         <main className="page">
           <p>Esta clase ya no está en el horario. Puede que se haya quitado.</p>
         </main>
@@ -64,7 +64,7 @@ export function Occurrence({ studentId, slotId, baseDate }: { studentId: string;
 
   return (
     <>
-      <TopBar title={student.alias} back={{ href: paths.weekOf(mondayOf(baseDate)), label: 'Semana' }} />
+      <TopBar title={student.alias} back={{ href: paths.weekOf(mondayOf(baseDate)), label: 'Calendario' }} />
       <main className="page">
         {message && (
           <p className="notice notice-ok" role="status">

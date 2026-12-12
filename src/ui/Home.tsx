@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { hasSampleData, listStudents, loadSampleData, removeSampleData, type StudentSummary } from '../core/repo';
-import { Avatar, Fab, Icon, KeyboardArt, TabBar, TopBar } from './chrome';
+import { Avatar, Fab, Icon, KeyboardArt, NotesDecor, TabBar, TopBar } from './chrome';
 import { NewStudentForm } from './NewStudent';
 import { relativeDay } from './format';
 import { paths } from './router';
@@ -116,6 +116,7 @@ export function Home() {
             {visible.length === 0 && <li className="hint" style={{ padding: 16 }}>No hay ningún alumno con ese nombre.</li>}
           </ul>
         )}
+        {hasStudents && <NotesDecor />}
       </main>
 
       {hasStudents && <Fab href={paths.newStudent} label="Nuevo alumno" overTabBar />}

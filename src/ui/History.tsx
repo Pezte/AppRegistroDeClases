@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { deleteLesson, getStudent, latestGuide, lessonsSince, listLessons } from '../core/repo';
 import type { Guide, Lesson, Student } from '../core/types';
-import { Fab, Icon, LessonStaff, TopBar } from './chrome';
+import { Fab, Icon, LessonStaff, RestArt, TopBar } from './chrome';
 import { longDate, relativeDay, slotsText } from './format';
 import { GuidePanel } from './GuidePanel';
 import { Missing } from './LessonForm';
@@ -45,7 +45,7 @@ export function History({ studentId, saved }: { studentId: string; saved?: boole
       <TopBar title={student.alias} back>
         <p className="muted">{summary}</p>
         <a className="schedule-line" href={paths.studentSchedule(studentId)}>
-          <Icon name="clock" />
+          <Icon name="metronome" />
           <span>{student.slots?.length ? slotsText(student.slots) : 'Añadir su día y hora de clase'}</span>
           <Icon name="chevron" />
         </a>
@@ -84,7 +84,12 @@ export function History({ studentId, saved }: { studentId: string; saved?: boole
             />
           ) : (
             <>
-              {lessons.length === 0 && <p className="hint">Aún no hay clases apuntadas.</p>}
+              {lessons.length === 0 && (
+                <div className="rest-empty">
+                  <RestArt />
+                  <p className="hint">Aún no hay clases apuntadas.</p>
+                </div>
+              )}
               <ol className="timeline">
                 {lessons.map((l) => (
                   <li key={l.id} className="entry">
